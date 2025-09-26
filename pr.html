@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande Professionnelle - DARIF ZAKARIA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 2rem 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .form-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 80px 1rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Demande Professionnelle</h1>
+            <p>Envoyez votre demande de stage, travail, collaboration ou invitation</p>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <div class="form-card">
+            <form id="professionalForm">
+                <div class="form-group">
+                    <label class="form-label" for="nomComplet">
+                        Nom complet <span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-input" id="nomComplet" required placeholder="Votre nom complet">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        Email <span class="required">*</span>
+                    </label>
+                    <input type="email" class="form-input" id="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="telephone">
+                        Téléphone
+                    </label>
+                    <input type="text" class="form-input" id="telephone" placeholder="+212 6 12 34 56 78">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="entreprise">
+                        Entreprise / Organisation
+                    </label>
+                    <input type="text" class="form-input" id="entreprise" placeholder="Nom de votre entreprise">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="typeDemande">
+                        Type de demande <span class="required">*</span>
+                    </label>
+                    <select class="form-select" id="typeDemande" required>
+                        <option value="">Sélectionnez le type de demande</option>
+                        <option value="Stage">Stage</option>
+                        <option value="Travail">Travail</option>
+                        <option value="Collaboration">Collaboration</option>
+                        <option value="Invitation">Invitation / Présence à un événement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">
+                        Message / Description <span class="required">*</span>
+                    </label>
+                    <textarea class="form-textarea" id="message" required placeholder="Décrivez votre demande en détail..."></textarea>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Envoi en cours...</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>Envoyer la demande
+                </button>
+            </form>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>Retour au portfolio
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration Email (à personnaliser)
+        const EMAIL_CONFIG = {
+            host: 'smtp.gmail.com',
+            to: 'darifzakaria065@gmail.com',
+            subject: 'Nouvelle demande professionnelle - Portfolio'
+        };
+
+        // Gestion de l'envoi du formulaire
+        document.getElementById('professionalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Afficher le loading
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            submitBtn.style.display = 'none';
+            loading.style.display = 'block';
+            
+            // Récupérer les données du formulaire
+            const formData = {
+                nomComplet: document.getElementById('nomComplet').value,
+                email: document.getElementById('email').value,
+                telephone: document.getElementById('telephone').value,
+                entreprise: document.getElementById('entreprise').value,
+                typeDemande: document.getElementById('typeDemande').value,
+                message: document.getElementById('message').value,
+                date: new Date().toISOString()
+            };
+            
+            try {
+                // 1. Sauvegarder dans localStorage
+                await saveToLocalStorage(formData);
+                
+                // 2. Envoyer l'email
+                await sendEmail(formData);
+                
+                // 3. Afficher le message de succès
+                showAlert('Votre demande a été envoyée avec succès !', 'success');
+                
+                // 4. Réinitialiser le formulaire
+                this.reset();
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                showAlert('Une erreur est survenue. Veuillez réessayer.', 'error');
+            } finally {
+                // Cacher le loading
+                submitBtn.style.display = 'flex';
+                loading.style.display = 'none';
+            }
+        });
+
+        // Fonction pour sauvegarder dans localStorage
+        function saveToLocalStorage(formData) {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Charger les données existantes
+                    let existingData = JSON.parse(localStorage.getItem('professionalRequests')) || [];
+                    
+                    // Ajouter les nouvelles données
+                    const data = {
+                        'Date': new Date(formData.date).toLocaleString('fr-FR'),
+                        'Nom Complet': formData.nomComplet,
+                        'Email': formData.email,
+                        'Téléphone': formData.telephone || 'Non fourni',
+                        'Entreprise': formData.entreprise || 'Non fourni',
+                        'Type de Demande': formData.typeDemande,
+                        'Message': formData.message
+                    };
+                    
+                    existingData.push(data);
+                    
+                    // Sauvegarder dans le localStorage
+                    localStorage.setItem('professionalRequests', JSON.stringify(existingData));
+                    
+                    resolve();
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        // Fonction pour envoyer l'email
+        function sendEmail(formData) {
+            return new Promise((resolve, reject) => {
+                Email.send({
+                    SecureToken: "votre-token-securise", // À générer sur smtpjs.com
+                    To: EMAIL_CONFIG.to,
+                    From: formData.email,
+                    Subject: `${EMAIL_CONFIG.subject} - ${formData.typeDemande}`,
+                    Body: `
+                        Nouvelle demande professionnelle reçue :
+                        
+                        Nom complet: ${formData.nomComplet}
+                        Email: ${formData.email}
+                        Téléphone: ${formData.telephone}
+                        Entreprise: ${formData.entreprise}
+                        Type de demande: ${formData.typeDemande}
+                        
+                        Message:
+                        ${formData.message}
+                        
+                        Date: ${new Date(formData.date).toLocaleString('fr-FR')}
+                    `
+                }).then(
+                    message => {
+                        if (message === 'OK') {
+                            resolve();
+                        } else {
+                            reject(new Error('Erreur envoi email'));
+                        }
+                    }
+                ).catch(reject);
+            });
+        }
+
+        // Fonction pour afficher les alertes
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Animation pour les champs du formulaire
+        document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Vérification en temps réel des champs requis
+        document.querySelectorAll('[required]').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = '#10b981';
+                } else {
+                    this.style.borderColor = '#e2e8f0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

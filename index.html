@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARIF ZAKARIA - Portfolio Doctoral</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            margin: 1rem 0;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-progress {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+
+        #contact {
+            background: linear-gradient(135deg, var(--dark), #0f172a);
+            color: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: 4rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .filters {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem 1rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            transition: all 0.5s ease;
+        }
+
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .admin-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-btn {
+                display: block;
+                margin: 0.5rem auto;
+                width: 80%;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .admin-panel {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .admin-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        .mention-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="logo">DARIF ZAKARIA</div>
+            <div class="nav-links">
+                <a href="#hero">Accueil</a>
+                <a href="#objectives">Objectifs</a>
+                <a href="#education">Formation</a>
+                <a href="#experience">Expérience</a>
+                <a href="#projects">Projets</a>
+                <a href="#skills">Compétences</a>
+                <a href="pr.html">Demande Professionnelle</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">DARIF ZAKARIA</h1>
+            <p class="hero-subtitle">Candidat Doctorat - IA & Physique Médicale</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>darifzakaria065@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+212 6 93 17 54 77</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Casablanca, Maroc</span>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>Me Contacter
+                </a>
+                <a href="#projects" class="btn btn-secondary">
+                    <i class="fas fa-code"></i>Voir mes Projets
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="objectives">
+        <h2 class="section-title">Objectifs</h2>
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">Objectif Doctoral</h3>
+                </div>
+                <p>Intégrer un cycle doctoral afin de développer des recherches interdisciplinaires alliant intelligence artificielle, ingénierie physique et sciences de la santé, dans le but d'apporter des solutions innovantes aux problématiques scientifiques et médicales actuelles, et contribuer à l'avancement de la recherche appliquée.</p>
+                <p style="margin-top: 1rem; color: var(--primary);"><strong>Domaines de recherche ciblés :</strong> IA en santé, physique médicale, simulation Monte Carlo, diagnostic assisté par ordinateur.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">💼</div>
+                    <h3 class="card-title">Objectif Professionnel</h3>
+                </div>
+                <p>Contribuer à des projets innovants à l’intersection de l’intelligence artificielle, de la physique médicale et du développement logiciel, en mettant à profit mes compétences en simulation, programmation et analyse de données. Mon ambition est d’intégrer des équipes de recherche ou des entreprises technologiques pour concevoir des solutions impactantes, notamment dans les domaines de la santé numérique et des technologies avancées, tout en poursuivant mon développement professionnel à travers des opportunités de collaboration internationale et d’apprentissage continu.</p>
+                <p style="margin-top: 1rem; color: var(--primary);"><strong>Domaines ciblés :</strong> Recherche appliquée, développement logiciel, santé numérique, consulting technologique.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Parcours Académique</h2>
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">🔬</div>
+                    <h3 class="card-title">Baccalauréat en Sciences Physiques</h3>
+                </div>
+                <p><strong>Lycée Qualifiant</strong></p>
+                <p><em>2019 - 2020</em></p>
+                <div class="mention-badge">Mention Assez-Bien</div>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Licence en Sciences de la Matière Physique</h3>
+                </div>
+                <p><strong>Faculté des Sciences El Jadida</strong></p>
+                <p><em>2020 - 2023</em></p>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">🎓</div>
+                    <h3 class="card-title">Master en Informatique et Instrumentation Scientifique</h3>
+                </div>
+                <p><strong>Faculté des Sciences Ain Chock, Casablanca</strong></p>
+                <p><em>2023 - 2025</em></p>
+                <p style="color: var(--primary); margin-top: 0.5rem;">
+                    <i class="fas fa-graduation-cap"></i> Physique des Hautes Énergies
+                </p>
+                <div class="mention-badge">Mention Bien</div>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">☁️</div>
+                    <h3 class="card-title">Formation Salesforce Developer</h3>
+                </div>
+                <p><strong>Ark-x Talent Factory</strong></p>
+                <p><em>2025 - en cours</em></p>
+                <p style="color: var(--primary); margin-top: 0.5rem;">
+                    <i class="fas fa-graduation-cap"></i> Développement d'applications cloud
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Expérience Professionnelle</h2>
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">🔬</div>
+                    <h3 class="card-title">Stage PFE Master</h3>
+                </div>
+                <p><strong>Faculté des Sciences Ain Chock</strong> | Mars 2025 - Juillet 2025</p>
+                <p>Simulation et évaluation de la distribution de dose en curiethérapie prostatique LDR en utilisant la méthode Monte Carlo avec le code MCNPX</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">MCNPX</span>
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Monte Carlo</span>
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Python</span>
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Simulation médicale</span>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Stage PFE Licence</h3>
+                </div>
+                <p><strong>Faculté des sciences El Jadida</strong> | Mars 2023 - Juillet 2023</p>
+                <p>Simulation de la variation de la vitesse d'un moteur à courant continu en fonction de la température en utilisant le circuit intégré Ne555 sous le logiciel ISIS/Proteus</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">ISIS/Proteus</span>
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">NE555</span>
+                    <span style="background: var(--primary); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Simulation électronique</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projets Académiques</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous les projets</button>
+            <button class="filter-btn" data-filter="ia-sante">IA & Santé</button>
+            <button class="filter-btn" data-filter="physique-simulation">Physique & Simulation</button>
+            <button class="filter-btn" data-filter="developpement-logiciel">Développement Logiciel</button>
+        </div>
+        
+        <div class="card-grid">
+            <div class="card fade-in project-card" data-category="ia-sante">
+                <div class="card-header">
+                    <div class="card-icon">🤖</div>
+                    <div>
+                        <h3 class="card-title">Détection du cancer du sein par Machine Learning</h3>
+                        <span style="background: var(--secondary); color: white; padding: 0.2rem 0.8rem; border-radius: 15px; font-size: 0.7rem;">
+                            IA & Santé
+                        </span>
+                    </div>
+                </div>
+                <p>Entraînement et évaluation de modèles de classification pour la prédiction diagnostique sur des datasets médicaux</p>
+                <div style="margin: 1rem 0;">
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Python</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Scikit-learn</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Pandas</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">NumPy</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Data Science</span>
+                </div>
+            </div>
+            
+            <div class="card fade-in project-card" data-category="physique-simulation">
+                <div class="card-header">
+                    <div class="card-icon">💻</div>
+                    <div>
+                        <h3 class="card-title">Software de simulation d'atténuation de rayonnement</h3>
+                        <span style="background: var(--secondary); color: white; padding: 0.2rem 0.8rem; border-radius: 15px; font-size: 0.7rem;">
+                            Physique & Simulation
+                        </span>
+                    </div>
+                </div>
+                <p>Conception d'un software avec interface graphique pour modéliser, calculer et visualiser l'atténuation des radiations à travers les matériaux</p>
+                <div style="margin: 1rem 0;">
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">POO</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Tkinter</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Pandas</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Simulation physique</span>
+                </div>
+            </div>
+            
+            <div class="card fade-in project-card" data-category="developpement-logiciel">
+                <div class="card-header">
+                    <div class="card-icon">🎫</div>
+                    <div>
+                        <h3 class="card-title">Application de gestion de tickets IT</h3>
+                        <span style="background: var(--secondary); color: white; padding: 0.2rem 0.8rem; border-radius: 15px; font-size: 0.7rem;">
+                            Développement Logiciel
+                        </span>
+                    </div>
+                </div>
+                <p>Développement d'une application console complète pour la création, le suivi et la clôture de tickets informatiques</p>
+                <div style="margin: 1rem 0;">
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">C++</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Programmation Orientée Objet</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Gestion de données</span>
+                </div>
+            </div>
+            
+            <div class="card fade-in project-card" data-category="developpement-logiciel">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <div>
+                        <h3 class="card-title">Système bancaire virtuel</h3>
+                        <span style="background: var(--secondary); color: white; padding: 0.2rem 0.8rem; border-radius: 15px; font-size: 0.7rem;">
+                            Développement Logiciel
+                        </span>
+                    </div>
+                </div>
+                <p>Développement d'un système complet de gestion bancaire avec opérations de dépôt, retrait et consultation de solde</p>
+                <div style="margin: 1rem 0;">
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Java</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Orienté Objet</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Gestion de comptes</span>
+                    <span style="background: var(--accent); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin: 0.2rem; display: inline-block;">Systèmes transactionnels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Compétences</h2>
+        
+        <div class="card-grid">
+            <div class="card fade-in">
+                <h3 class="card-title"><i class="fas fa-code"></i> Techniques</h3>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>🐍 Python</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="90"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>🧠 Machine Learning</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>🎯 Simulation Monte Carlo</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="88"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>⚙️ C++</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>☕ Java</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="78"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info">
+                        <span>☁️ Salesforce</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-level="75"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <h3 class="card-title"><i class="fas fa-tools"></i> Outils & Technologies</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">MCNPX</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">PHITS</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">GATE</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">OpenMC</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Fluka</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Scikit-learn</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Pandas</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">NumPy</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">TensorFlow</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Apex</span>
+                    <span style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">SOQL</span>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <h3 class="card-title"><i class="fas fa-globe"></i> Langues</h3>
+                <div style="margin: 1.5rem 0; display: flex; align-items: center;">
+                    <div style="width: 100px;"><strong>Français</strong></div>
+                    <div style="flex: 1; background: #e2e8f0; height: 8px; border-radius: 10px; margin-left: 1rem;">
+                        <div style="height: 100%; background: var(--primary); border-radius: 10px; width: 100%"></div>
+                    </div>
+                    <div style="margin-left: 1rem; color: var(--gray);">Natif</div>
+                </div>
+                <div style="margin: 1.5rem 0; display: flex; align-items: center;">
+                    <div style="width: 100px;"><strong>Anglais</strong></div>
+                    <div style="flex: 1; background: #e2e8f0; height: 8px; border-radius: 10px; margin-left: 1rem;">
+                        <div style="height: 100%; background: var(--primary); border-radius: 10px; width: 80%"></div>
+                    </div>
+                    <div style="margin-left: 1rem; color: var(--gray);">Courant</div>
+                </div>
+                <div style="margin: 1.5rem 0; display: flex; align-items: center;">
+                    <div style="width: 100px;"><strong>Arabe</strong></div>
+                    <div style="flex: 1; background: #e2e8f0; height: 8px; border-radius: 10px; margin-left: 1rem;">
+                        <div style="height: 100%; background: var(--primary); border-radius: 10px; width: 100%"></div>
+                    </div>
+                    <div style="margin-left: 1rem; color: var(--gray);">Natif</div>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <h3 class="card-title"><i class="fas fa-certificate"></i> Certifications</h3>
+                <div style="margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; margin: 1rem 0;">
+                        <i class="fas fa-award" style="color: var(--accent); margin-right: 1rem;"></i>
+                        <span>Salesforce Developer - Ark-x Talent Factory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" style="color: white;">Contact</h2>
+        <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">N'hésitez pas à me contacter pour discuter de collaborations de recherche ou d'opportunités doctorales</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>darifzakaria065@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+212 6 93 17 54 77</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Casablanca, Maroc</span>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Votre nom" required id="nom">
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Votre email" required id="email">
+                </div>
+                <div class="form-group">
+                    <textarea class="form-input" placeholder="Votre message" rows="5" required id="message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i>Envoyer Message
+                </button>
+            </form>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p>© 2024 DARIF ZAKARIA - Tous droits réservés</p>
+        </div>
+    </section>
+
+    <!-- Panel d'administration -->
+    <div class="admin-panel">
+        <button class="admin-btn" id="adminToggle">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+
+    <!-- Modal d'administration -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <h3 class="admin-title">Connexion Administrateur</h3>
+            <div id="adminAlert" class="alert"></div>
+            <div class="form-group">
+                <input type="password" class="form-input" id="adminPassword" placeholder="Mot de passe administrateur">
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" id="adminLogin">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+                <button class="btn btn-secondary" id="closeModal">
+                    <i class="fas fa-times"></i> Fermer
+                </button>
+            </div>
+            <div id="adminActions" style="display: none; margin-top: 2rem;">
+                <h3 class="admin-title">Gestion des Messages</h3>
+                <p>Exporter les messages reçus via les formulaires</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn btn-primary" id="exportContactExcel">
+                        <i class="fas fa-file-excel"></i> Exporter Contacts
+                    </button>
+                    <button class="btn btn-primary" id="exportProfessionalExcel">
+                        <i class="fas fa-file-excel"></i> Exporter Demandes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#2563eb" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#2563eb",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+
+        // Gestion des messages
+        let contactMessages = JSON.parse(localStorage.getItem('contactMessages')) || [];
+        let professionalRequests = JSON.parse(localStorage.getItem('professionalRequests')) || [];
+
+        // Sauvegarder les messages dans le localStorage
+        function saveContactMessages() {
+            localStorage.setItem('contactMessages', JSON.stringify(contactMessages));
+        }
+
+        // Exporter les messages de contact vers Excel
+        function exportContactExcel() {
+            if (contactMessages.length === 0) {
+                showAdminAlert('Aucun message de contact à exporter', 'error');
+                return;
+            }
+            
+            const data = contactMessages.map(msg => ({
+                'Date': new Date(msg.date).toLocaleString('fr-FR'),
+                'Nom': msg.nom,
+                'Email': msg.email,
+                'Message': msg.message
+            }));
+            
+            const ws = XLSX.utils.json_to_sheet(data);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Messages Contact');
+            XLSX.writeFile(wb, 'messages_contact.xlsx');
+        }
+
+        // Exporter les demandes professionnelles vers Excel
+        function exportProfessionalExcel() {
+            if (professionalRequests.length === 0) {
+                showAdminAlert('Aucune demande professionnelle à exporter', 'error');
+                return;
+            }
+            
+            const ws = XLSX.utils.json_to_sheet(professionalRequests);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Demandes Professionnelles');
+            XLSX.writeFile(wb, 'demandes_professionnelles.xlsx');
+        }
+
+        // Sauvegarder les messages de contact dans le localStorage
+        function saveContactToLocalStorage(newMessage) {
+            contactMessages.push({
+                nom: newMessage.nom,
+                email: newMessage.email,
+                message: newMessage.message,
+                date: newMessage.date
+            });
+            
+            saveContactMessages();
+        }
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Ajouter le message à la liste
+            const newMessage = {
+                nom: nom,
+                email: email,
+                message: message,
+                date: new Date().toISOString()
+            };
+            
+            saveContactToLocalStorage(newMessage);
+            
+            // Afficher une confirmation
+            alert('Message envoyé avec succès !');
+            
+            // Réinitialiser le formulaire
+            document.getElementById('contactForm').reset();
+        });
+
+        // Admin Panel Authentication
+        const ADMIN_PASSWORD = 'admin123'; // Changez ce mot de passe pour plus de sécurité
+
+        document.getElementById('adminToggle').addEventListener('click', function() {
+            document.getElementById('adminModal').style.display = 'flex';
+            document.getElementById('adminPassword').focus();
+        });
+
+        document.getElementById('adminLogin').addEventListener('click', function() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('adminPassword').style.display = 'none';
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminActions').style.display = 'block';
+                showAdminAlert('Connexion réussie !', 'success');
+            } else {
+                showAdminAlert('Mot de passe incorrect.', 'error');
+            }
+        });
+
+        // Afficher les alertes dans le modal admin
+        function showAdminAlert(message, type) {
+            const alert = document.getElementById('adminAlert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Gestion des boutons d'exportation
+        document.getElementById('exportContactExcel').addEventListener('click', exportContactExcel);
+        document.getElementById('exportProfessionalExcel').addEventListener('click', exportProfessionalExcel);
+
+        // Fermer le modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminPassword').style.display = 'block';
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminActions').style.display = 'none';
+        });
+
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('adminModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').style.display = 'block';
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminActions').style.display = 'none';
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Filtrage des projets
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const projects = document.querySelectorAll('.project-card');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                        setTimeout(() => {
+                            project.style.opacity = '1';
+                            project.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        project.style.opacity = '0';
+                        project.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            project.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Animation des barres de compétences
+        function animateSkillBars() {
+            document.querySelectorAll('.skill-progress-bar').forEach(bar => {
+                const level = bar.getAttribute('data-level');
+                setTimeout(() => {
+                    bar.style.width = level + '%';
+                }, 500);
+            });
+        }
+
+        // Observer pour l'animation des compétences
+        const skillsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateSkillBars();
+                }
+            });
+        });
+
+        skillsObserver.observe(document.getElementById('skills'));
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.padding = '0.5rem 2rem';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.padding = '1rem 2rem';
+            }
+        });
+
+        // Fonction pour initialiser le localStorage si nécessaire
+        function initializeStorage() {
+            if (!localStorage.getItem('contactMessages')) {
+                localStorage.setItem('contactMessages', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('professionalRequests')) {
+                localStorage.setItem('professionalRequests', JSON.stringify([]));
+            }
+        }
+
+        // Initialiser au chargement de la page
+        initializeStorage();
+    </script>
+</body>
+</html>
